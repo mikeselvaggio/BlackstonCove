@@ -390,6 +390,25 @@ form .full{grid-column:1/-1}
 form label{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;display:grid;gap:6px;color:var(--muted)}
 input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:11px 13px;text-transform:none;letter-spacing:0}
 textarea{min-height:90px;resize:vertical}
+.mailcard{background:#fff;color:var(--ink);padding:clamp(24px,3vw,36px);border-top:3px solid var(--gold);box-shadow:0 30px 70px rgba(0,0,0,.35);display:grid;gap:14px;text-align:center;justify-items:center}
+.mailcard h3{font-size:2.1rem}
+.mailcard .kicker{color:var(--gold-deep)}
+.mailcard .btn.big{width:100%;padding:18px 24px;font-size:.85rem;gap:12px}
+.mailcard .btn.big svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.mailcard .pick{font-size:.9rem;color:var(--muted);margin-top:4px}
+.chips2{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip2{border:1px solid var(--line);background:var(--bg);color:var(--navy);text-decoration:none;padding:10px 16px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;transition:background .2s,border-color .2s}
+.chip2:hover{background:var(--gold);border-color:var(--gold)}
+.mailcard .reply{font-size:.82rem;color:var(--muted)}
+.mailcard .direct{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);width:100%;border-top:1px solid var(--line);padding-top:12px}
+.mailcard .direct a{font-family:var(--display);font-size:1.3rem;font-weight:600;color:var(--navy);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.mailcard .copy{border:1px solid var(--line);background:var(--bg);padding:6px 12px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--navy)}
+.mailcard .copy:hover{background:var(--gold);border-color:var(--gold)}
+.mailnote{font-size:.85rem;color:var(--muted);display:grid;gap:6px;border-top:1px solid var(--line);padding-top:14px}
+.mailrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mailrow a{font-family:var(--display);font-size:1.35rem;font-weight:600;color:var(--navy);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.mailnote .copy{border:1px solid var(--line);background:var(--bg);padding:6px 12px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--navy)}
+.mailnote .copy:hover{background:var(--gold);border-color:var(--gold)}
 .msg{font-size:.88rem;font-weight:600;color:#2e7a52}
 @media (max-width:520px){form{grid-template-columns:1fr}}
 
@@ -499,7 +518,7 @@ footer .hl{width:180px;margin-top:18px}
       <div class="price"><small>Offered at</small>$1,399,700</div>
       <div class="row">
         <a class="btn btn-navy" href="Blackston-Cove-Lot-10-Brochure.pdf#view=FitH" target="_blank" rel="noopener">View the Lot 10 Brochure (PDF)</a>
-        <a class="btn" href="#contact" style="border-color:var(--line);color:var(--navy)">Ask About Lot 10</a>
+        <a class="btn" href="mailto:mike@yourdehome.com?subject=Blackston%20Cove%20%E2%80%93%20Lot%2010%20Quick%20Delivery&amp;body=Hi%20Mike%2C%0A%0AI%20am%20interested%20in%20the%20Concord%20II%20quick%20delivery%20home%20on%20Lot%2010.%20Please%20send%20me%20more%20information.%0A%0AName%3A%0APhone%3A%0A" style="border-color:var(--line);color:var(--navy)">Ask About Lot 10</a>
       </div>
       <p class="note">Estimated groundbreaking February 2027 · anticipated delivery late summer 2027.</p>
     </div>
@@ -690,18 +709,26 @@ footer .hl{width:180px;margin-top:18px}
       <h2>Let's find your homesite</h2>
       <p>Call Mike Selvaggio at Delaware Homes Real Estate for a private tour.</p>
       <a class="big" href="tel:+13025845590">(302) 584-5590</a>
+      <div><small>Email</small><a href="mailto:mike@yourdehome.com?subject=Blackston%20Cove%20inquiry" style="color:#fff">mike@yourdehome.com</a></div>
       <div><small>Office</small>(302) 378-9510 · 401 Main Street, Townsend, DE 19734</div>
       <a class="dh" href="https://www.yourdehome.com/" target="_blank" rel="noopener"><img src="img/delaware-homes.png" alt="Delaware Homes Real Estate, (302) 378-9510"><span><small>Marketed exclusively by</small>Delaware Homes Real Estate</span></a>
     </div>
-    <form id="form" novalidate>
-      <label>First name<input id="f1" name="first" autocomplete="given-name"></label>
-      <label>Last name<input id="f2" name="last" autocomplete="family-name"></label>
-      <label class="full">Email<input id="f3" name="email" type="email" autocomplete="email"></label>
-      <label class="full">Message<textarea id="f4" name="msg" placeholder="Which home and homesite interest you?"></textarea></label>
-      <div class="full" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-        <button class="btn btn-navy" type="submit">Request Info</button><span class="msg" id="fmsg" role="status"></span>
+    <div class="mailcard">
+      <span class="kicker">Get in touch</span>
+      <h3>Email Mike Selvaggio</h3>
+      <a class="btn btn-navy big" href="mailto:mike@yourdehome.com?subject=Blackston%20Cove%20inquiry&amp;body=Hi%20Mike%2C%0A%0AI%27d%20like%20more%20information%20about%20Blackston%20Cove.%0A%0AName%3A%0APhone%3A%0A"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>Email Us</a>
+      <p class="pick">Or pick a topic and your email opens with the subject filled in:</p>
+      <div class="chips2">
+          <a class="chip2" href="mailto:mike@yourdehome.com?subject=Blackston%20Cove%20%E2%80%93%20Schedule%20a%20tour&amp;body=Hi%20Mike%2C%0A%0AI%27d%20like%20to%20schedule%20a%20private%20tour%20of%20Blackston%20Cove.%0A%0AName%3A%0APhone%3A%0ABest%20days/times%3A%0A">Schedule a Tour</a>
+          <a class="chip2" href="mailto:mike@yourdehome.com?subject=Blackston%20Cove%20%E2%80%93%20Lot%2010%20Quick%20Delivery&amp;body=Hi%20Mike%2C%0A%0AI%27m%20interested%20in%20the%20Concord%20II%20quick%20delivery%20home%20on%20Lot%2010.%20Please%20send%20me%20more%20information.%0A%0AName%3A%0APhone%3A%0A">Lot 10 Quick Delivery</a>
+          <a class="chip2" href="mailto:mike@yourdehome.com?subject=Blackston%20Cove%20%E2%80%93%20Pricing%20%26%20availability&amp;body=Hi%20Mike%2C%0A%0APlease%20send%20current%20pricing%20and%20homesite%20availability%20for%20Blackston%20Cove.%0A%0AName%3A%0APhone%3A%0A">Pricing &amp; Availability</a>
+          <a class="chip2" href="mailto:mike@yourdehome.com?subject=Blackston%20Cove%20%E2%80%93%20Floor%20plans%20%26%20options&amp;body=Hi%20Mike%2C%0A%0AI%20have%20questions%20about%20the%20floor%20plans%20and%20options.%0A%0AModel%28s%29%20of%20interest%3A%0AName%3A%0APhone%3A%0A">Floor Plans &amp; Options</a>
+          <a class="chip2" href="mailto:mike@yourdehome.com?subject=Blackston%20Cove%20%E2%80%93%20Question&amp;body=Hi%20Mike%2C%0A%0A%0A%0AName%3A%0APhone%3A%0A">General Question</a>
       </div>
-    </form>
+      <p class="reply">We usually reply within one business day.</p>
+      <div class="direct"><span>Or email</span><a href="mailto:mike@yourdehome.com?subject=Blackston%20Cove%20inquiry">mike@yourdehome.com</a><button type="button" class="copy" id="copyMail">Copy</button></div>
+      <div class="direct"><span>Or call</span><a href="tel:+13025845590">(302) 584-5590</a></div>
+    </div>
   </div>
 </section>
 </main>
@@ -862,7 +889,7 @@ function paint(){svg.querySelectorAll(".spot").forEach(g=>{const L=LOTS.find(l=>
 const card=document.getElementById("card");
 function renderCard(){
   const L=LOTS.find(l=>l.n===state.lot), T=(L.sold?SOLD:TIERS[L.p]), known=L.p!==null;
-  if(L.st==="R"){card.innerHTML=`<div class="row"><div><span class="kicker">Homesite</span><h3>Lot ${L.n}</h3></div><span class="prem" style="background:${ST.R.c}">Reserved</span></div><p class="hint">This homesite is on hold for another buyer. Ask the sales team to be notified if it becomes available.</p><a class="btn btn-navy" href="#contact">Ask about Lot ${L.n}</a>`;return;}
+  if(L.st==="R"){card.innerHTML=`<div class="row"><div><span class="kicker">Homesite</span><h3>Lot ${L.n}</h3></div><span class="prem" style="background:${ST.R.c}">Reserved</span></div><p class="hint">This homesite is on hold for another buyer. Ask the sales team to be notified if it becomes available.</p><a class="btn btn-navy" href="${mailLot(L.n)}">Ask about Lot ${L.n}</a>`;return;}
   if(L.sold){card.innerHTML=`<div class="row"><div><span class="kicker">Homesite</span><h3>Lot ${L.n}</h3></div><span class="prem" style="background:${SOLD.c}">Sold</span></div><p class="hint">This homesite is sold${L.model?` (${L.model})`:""}. Choose another lot on the plan to see your starting price.</p>`;return;}
   const [mid,oi]=state.model.split("|"); const m=MODELS.find(x=>x.id===mid), o=m.opts[+oi];
   const opts=MODELS.flatMap(x=>x.opts.map((o2,i)=>`<option value="${x.id}|${i}" ${x.id+"|"+i===state.model?"selected":""}>${x.name} · ${o2.bd} bed · ${o2.sf.toLocaleString()} sq ft</option>`)).join("");
@@ -872,9 +899,8 @@ function renderCard(){
     ${L.n===10?'<div class="qd-box"><b>Quick delivery home</b>The Concord II on Lot 10 is offered at $1,399,700 with all upgrades included. <a href="Blackston-Cove-Lot-10-Brochure.pdf#view=FitH" target="_blank" rel="noopener">View the brochure</a></div>':''}
     <label for="pick">Home design<select id="pick">${opts}</select></label>
     <div class="total"><small>Starting price on Lot ${L.n}</small><b>${money(o.p+(known?L.p:0))}${known?"":"+"}</b><div class="calc">${m.name} ${money(o.p)} + ${known?"premium "+money(L.p):"homesite premium (ask the sales team)"}</div></div>
-    <a class="btn btn-navy" href="#contact" id="ask">Ask about Lot ${L.n}</a>`;
+    <a class="btn btn-navy" href="${mailLot(L.n,"with the "+m.name+" ("+o.bd+" bedrooms)")}" id="ask">Ask about Lot ${L.n}</a>`;
   document.getElementById("pick").onchange=e=>{state.model=e.target.value;renderCard();};
-  document.getElementById("ask").onclick=()=>{document.getElementById("f4").value=`I'm interested in Lot ${L.n} with the ${m.name} (${o.bd} bedrooms).`;};
 }
 renderLegend();paint();renderCard();
 
@@ -916,9 +942,9 @@ ov.querySelectorAll(".left a").forEach(a=>a.addEventListener("click",()=>setMenu
 addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("open"))setMenu(false);});
 /* nav + form */
 const nav=document.getElementById("nav");const onS=()=>nav.classList.toggle("solid",scrollY>60);addEventListener("scroll",onS,{passive:true});onS();
-document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();const m=document.getElementById("fmsg");
-  if(!document.getElementById("f1").value||!/.+@.+\..+/.test(document.getElementById("f3").value)){m.style.color="#b3632a";m.textContent="Please add your name and email.";return;}
-  m.style.color="#2e7a52";m.textContent="Preview only: connect this form to your inbox to receive inquiries.";});
+var MAILTO="mike@yourdehome.com";
+function mailLot(n,extra){return "mailto:mike@yourdehome.com?subject="+encodeURIComponent("Blackston Cove – Lot "+n)+"&body="+encodeURIComponent("Hi Mike,\n\nI'm interested in Lot "+n+(extra?" "+extra:"")+". Please send me more information.\n\nName:\nPhone:\n")}
+document.getElementById("copyMail").onclick=async e=>{try{await navigator.clipboard.writeText(MAILTO);e.target.textContent="Copied";}catch(err){e.target.textContent="Select & copy";}setTimeout(()=>e.target.textContent="Copy",2000);};
 })();
 </script>
 </body>
