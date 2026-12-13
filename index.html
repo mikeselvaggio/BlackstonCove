@@ -132,7 +132,7 @@ section{padding:clamp(64px,8vw,104px) 0}
 .home .from b{display:block;font-size:1.15rem;letter-spacing:0;color:var(--navy);font-variant-numeric:tabular-nums}
 .specs{display:flex;flex-wrap:wrap;gap:14px;font-size:.84rem;color:var(--muted)}
 .specs span b{color:var(--navy);font-weight:600}
-.home .links{display:flex;gap:18px;margin-top:4px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.home .links{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:4px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
 .home .links a,.home .links button{background:none;border:0;padding:0 0 3px;border-bottom:1px solid var(--gold);text-decoration:none;color:var(--navy);letter-spacing:inherit;text-transform:inherit;font-size:inherit;font-weight:inherit}
 @media (max-width:900px){.homes{grid-template-columns:1fr 1fr}.home,.home:nth-child(4),.home:nth-child(5){grid-column:span 1}}
 @media (max-width:560px){.homes{grid-template-columns:1fr}}
@@ -756,7 +756,7 @@ footer .hl{width:180px;margin-top:18px}
     <div class="tabs" id="mvTabs" role="tablist" aria-label="Elevations and floor plans"></div>
     <div class="stage"><img id="mvImg" src="" alt=""></div>
     <div class="ft"><div class="zoombar" role="group" aria-label="Zoom"><button type="button" id="zOut" aria-label="Zoom out">−</button><output id="zVal">Fit</output><button type="button" id="zIn" aria-label="Zoom in">+</button><button type="button" class="fit" id="zFit">Fit</button></div><span>Artist's conceptual renderings; details and dimensions subject to change.</span>
-      <div class="btns"><button class="btn btn-navy" id="mvPrice" type="button">Price on a Homesite</button></div></div>
+      <div class="btns"><a class="btn btn-gold" id="mvPdf" href="#" target="_blank" rel="noopener">Download Brochure (PDF)</a><button class="btn btn-navy" id="mvPrice" type="button">Price on a Homesite</button></div></div>
   </div>
 </div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
@@ -771,11 +771,11 @@ footer .hl{width:180px;margin-top:18px}
 const SITE="https://www.lifeatblackstoncove.com/s/";
 const money=n=>"$"+n.toLocaleString("en-US");
 const MODELS=[
-  {id:"concord",name:"Concord II",img:"card-concord.jpg",pdf:"Hellings-Concord-Model.pdf",opts:[{bd:4,sf:3722,g:"2-car side-entry",p:1299000}]},
+  {id:"concord",name:"Concord II",img:"card-concord.jpg",pdf:"Hellings-Concord-II-Model.pdf",opts:[{bd:4,sf:3722,g:"2-car side-entry",p:1299000}]},
   {id:"devon",name:"Devon",img:"card-devon.jpg",pdf:"Hellings-Devon-Model.pdf",opts:[{bd:4,sf:3804,g:"3-car side-entry",p:1375000},{bd:5,sf:4164,g:"3-car side-entry",p:1410300,s:1}]},
   {id:"bradford",name:"Bradford II",img:"card-bradford.jpg",pdf:"Hellings-Bradford-II-Model.pdf",opts:[{bd:4,sf:4040,g:"3-car side-entry",p:1399000},{bd:5,sf:4380,g:"3-car side-entry",p:1434300,s:1}]},
   {id:"newtown",name:"Newtown",img:"card-newtown.jpg",pdf:"Hellings-Newtown-Model.pdf",opts:[{bd:4,sf:4080,g:"3-car side-entry",p:1425000},{bd:5,sf:4420,g:"3-car side-entry",p:1460300,s:1}]},
-  {id:"conestoga",name:"Conestoga",img:"card-conestoga.jpg",pdf:"Conestoga-corrected.pdf",opts:[{bd:4,sf:4290,g:"3-car side-entry",p:1475000},{bd:5,sf:4630,g:"3-car side-entry",p:1510300,s:1}]}
+  {id:"conestoga",name:"Conestoga",img:"card-conestoga.jpg",pdf:"Hellings-Conestoga-Model.pdf",opts:[{bd:4,sf:4290,g:"3-car side-entry",p:1475000},{bd:5,sf:4630,g:"3-car side-entry",p:1510300,s:1}]}
 ];
 const EXTRA=[];
 const ST={A:{l:"Available",c:"#2e7a52",d:"Open to reserve"},R:{l:"Reserved",c:"#d0871e",d:"Lot hold"},S:{l:"Sold",c:"#c0392b",d:""},Q:{l:"Quick Delivery",c:"#cda96e",t:"#15202b",d:"Home under way, move in sooner"}};
@@ -798,7 +798,7 @@ grid.innerHTML=MODELS.map(m=>{
     <div class="body">
       <div class="top"><h3>${m.name}</h3><div class="from">From<b>${money(lo.p)}</b></div></div>
       <div class="specs"><span><b>${bd}</b> bedrooms</span><span><b>${sf}</b> sq ft</span><span><b>${lo.g}</b> garage</span></div>
-      <div class="links"><button type="button" data-plans="${m.id}">Floor Plans</button><button type="button" data-pick="${m.id}">Price on a Homesite</button></div>
+      <div class="links"><button type="button" data-plans="${m.id}">Floor Plans</button><a href="${m.pdf}" target="_blank" rel="noopener">Brochure (PDF)</a><button type="button" data-pick="${m.id}">Price on a Homesite</button></div>
     </div></article>`;}).join("");
 grid.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{state.model=b.dataset.pick+"|0";renderCard();document.getElementById("plan").scrollIntoView();});
 
@@ -823,6 +823,7 @@ const PLANS={
     document.getElementById("mvMeta").innerHTML=`<b>${lo.bd===hi.bd?lo.bd:lo.bd+"–"+hi.bd}</b> bedrooms · <b>${lo.sf===hi.sf?lo.sf.toLocaleString():lo.sf.toLocaleString()+"–"+hi.sf.toLocaleString()}</b> sq ft · <b>${lo.g}</b> garage · from <b>${money(lo.p)}</b>`;
     tabs.innerHTML=views.map((v,i)=>(v.sep?'<span class="sep" aria-hidden="true"></span>':'')+`<button type="button" role="tab" data-i="${i}">${v.l}</button>`).join("");
     tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>show(+b.dataset.i));
+    document.getElementById("mvPdf").href=model.pdf;
     document.getElementById("mvPrice").onclick=()=>{close();state.model=id+"|0";renderCard();document.getElementById("plan").scrollIntoView();};
     last=document.activeElement; show(startPlan?P.elev.length:0);
     mv.classList.add("open"); document.body.classList.add("locked"); document.getElementById("mvClose").focus();
