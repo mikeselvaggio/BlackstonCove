@@ -832,7 +832,7 @@ const PLANS={
   mv.addEventListener("click",e=>{if(e.target===mv)close();});
   const Z=[1,1.4,1.8,2.3,3];let zi=0;
   function setZ(i){zi=Math.max(0,Math.min(Z.length-1,i));const on=zi>0;stage.classList.toggle("zoom",on);
-    stage.style.setProperty("--zw",(Z[zi]*100)+"%");document.getElementById("zVal").textContent=on?Math.round(Z[zi]*100)+"%":"Fit";
+    const fw=Math.min(stage.clientWidth-16,(stage.clientHeight-16)*((img.naturalWidth/img.naturalHeight)||1.3));stage.style.setProperty("--zw",Math.round(Z[zi]*fw)+"px";document.getElementById("zVal").textContent=on?Math.round(Z[zi]*100)+"%":"Fit";
     if(!on){stage.scrollTop=0;stage.scrollLeft=0;}}
   window.__setZ=setZ;
   document.getElementById("zIn").onclick=()=>setZ(zi+1);
