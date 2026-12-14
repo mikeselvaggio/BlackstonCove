@@ -818,7 +818,7 @@ const PLANS={
   window.openModel=(id,startPlan)=>{
     model=MODELS.find(x=>x.id===id); const P=PLANS[id]; if(!P)return;
     const lo=model.opts[0], hi=model.opts[model.opts.length-1];
-    views=P.elev.map(e=>({l:e[0]+" Elevation",f:e[1]})).concat([{l:"First Floor",f:P.fl1,sep:1},{l:"Second Floor",f:P.fl2}]);
+    views=P.elev.map(e=>({l:e[0]+" Elevation",f:e[1]})).concat([{l:"First Floor",f:P.fl1,sep:1},{l:"Second Floor",f:P.fl2},{l:"Dollhouse 1st Floor",f:id+"-doll1",sep:1},{l:"Dollhouse 2nd Floor",f:id+"-doll2"}]);
     document.getElementById("mvName").textContent=model.name;
     document.getElementById("mvMeta").innerHTML=`<b>${lo.bd===hi.bd?lo.bd:lo.bd+"–"+hi.bd}</b> bedrooms · <b>${lo.sf===hi.sf?lo.sf.toLocaleString():lo.sf.toLocaleString()+"–"+hi.sf.toLocaleString()}</b> sq ft · <b>${lo.g}</b> garage · from <b>${money(lo.p)}</b>`;
     tabs.innerHTML=views.map((v,i)=>(v.sep?'<span class="sep" aria-hidden="true"></span>':'')+`<button type="button" role="tab" data-i="${i}">${v.l}</button>`).join("");
